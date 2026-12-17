@@ -1,0 +1,16 @@
+# secrets and local state - never commit
+.env
+instance/
+*.db
+*.db-wal
+*.db-shm
+secret_key
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# build
+dist/
+*.zip

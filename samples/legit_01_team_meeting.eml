@@ -1,0 +1,19 @@
+From: "Priya Nair" <priya.nair@acme-corp.example>
+To: team@acme-corp.example
+Subject: Q1 planning meeting - agenda
+Date: Mon, 02 Mar 2026 09:04:00 +0000
+Message-ID: <sample4.31676@mailsentry-lab.example>
+X-MailSentry-Sample: synthetic educational example
+Authentication-Results: mx.acme-corp.example; spf=pass
+ smtp.mailfrom=acme-corp.example; dkim=pass header.d=acme-corp.example;
+ dmarc=pass header.from=acme-corp.example
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+[SYNTHETIC EDUCATIONAL SAMPLE - not a real message]
+Hi team,
+Agenda for Thursday's planning meeting: roadmap review, hiring plan, budget c=
+heck-in.
+Notes live on the wiki: https://wiki.acme-corp.example/q1-planning
+Thanks, Priya

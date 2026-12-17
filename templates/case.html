@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_macros.html" import sev, csrf with context %}{% block title %}{{ case_label(c.id) }}{% endblock %}
+{% block content %}
+<h1>{{ case_label(c.id) }}: {{ c.subject or '(no subject)' }}</h1>
+<div class="toolbar"><a class="btn" href="{{ url_for('email_detail', email_id=c.email_id) }}">View email analysis</a>
+<a class="btn" href="{{ url_for('report_download', email_id=c.email_id, fmt='html') }}">HTML report</a><a class="btn" href="{{ url_for('report_download', email_id=c.email_id, fmt='json') }}">JSON report</a></div>
+<div class="grid2"><section class="panel"><h2>Summary</h2><dl class="kv"><dt>Sender</dt><dd>{{ c.sender }}</dd><dt>Severity</dt><dd>{{ sev(c.severity) }} (score {{ c.risk_score }})</dd>
+<dt>Detected</dt><dd>{{ c.detected_at|dt }}</dd><dt>Created by</dt><dd>{{ c.created_by }}</dd><dt>Last update</dt><dd>{{ c.updated_at|dt }}</dd>
+<dt>Status</dt><dd><span class="status st-{{ c.status|replace(' ', '-')|lower }}">{{ c.status }}</span></dd></dl>
+<form class="inline" method="post" action="{{ url_for('case_status', case_id=c.id) }}">{{ csrf() }}<select name="status" aria-label="Status">{% for s in CASE_STATUSES %}<option {{ 'selected' if s == c.status }}>{{ s }}</option>{% endfor %}</select><button class="btn">Change status</button></form>
+{% if c.status == 'Closed' %}<form class="inline" method="post" action="{{ url_for('case_status', case_id=c.id) }}">{{ csrf() }}<input type="hidden" name="status" value="Open"><button class="btn primary">Reopen case</button></form>{% endif %}</section>
+<section class="panel"><h2>Investigation findings</h2><form method="post" action="{{ url_for('case_findings', case_id=c.id) }}">{{ csrf() }}
+<textarea name="findings" rows="6" maxlength="10000" aria-label="Findings" placeholder="Your conclusions: what happened, who was affected, what you did.">{{ c.findings }}</textarea><button class="btn">Save findings</button></form></section></div>
+<section class="panel"><h2>Detections</h2>{% for d in dets %}<p>{{ sev(d.severity) }} <b>{{ d.name }}</b> (+{{ d.points }})</p>{% else %}<p class="empty">None.</p>{% endfor %}</section>
+<section class="panel"><h2>Extracted IOCs (defanged)</h2><div class="table-wrap"><table><thead><tr><th>Type</th><th>Value</th><th>Context</th></tr></thead><tbody>{% for i in iocs %}<tr><td>{{ i.type }}</td><td class="mono">{{ i.value|defang(i.type) }}</td><td>{{ i.context }}</td></tr>{% else %}<tr><td colspan="3" class="empty">None.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel"><h2>Analyst notes and history</h2>
+<form method="post" action="{{ url_for('case_note', case_id=c.id) }}">{{ csrf() }}<textarea name="note" rows="3" maxlength="5000" aria-label="New note" placeholder="Add an investigation note"></textarea><button class="btn primary">Add note</button></form>
+<ol class="timeline">{% for h in history|reverse %}<li><span class="when">{{ h.ts|dt }}</span> <b>{{ h.action }}</b> <span class="muted">by {{ h.actor }}</span>{% if h.detail %}<div class="note">{{ h.detail }}</div>{% endif %}</li>{% endfor %}</ol></section>
+{% endblock %}

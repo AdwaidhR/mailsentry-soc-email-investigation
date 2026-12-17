@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% from "_macros.html" import sev, email_table with context %}{% block title %}Overview{% endblock %}
+{% block content %}
+<h1>Overview</h1>
+<p class="muted">Figures count only emails analysed by this MailSentry instance. "Suspicious" means severity Medium or higher (score 25+).</p>
+<div class="stats" id="stats" data-url="{{ url_for('api_stats') }}">
+<div class="stat"><span data-stat="total">{{ s.total }}</span>Emails analysed</div>
+<div class="stat"><span data-stat="suspicious">{{ s.suspicious }}</span>Suspicious</div>
+<div class="stat crit"><span data-stat="high_critical">{{ s.high_critical }}</span>High / Critical alerts</div>
+<div class="stat"><span data-stat="awaiting">{{ s.awaiting }}</span>Awaiting investigation</div>
+</div>
+<p class="muted small">Awaiting investigation = open cases + Medium-or-higher emails that have no case yet.</p>
+<div class="grid2">
+<section class="panel"><h2>Severity distribution</h2><div id="sev-chart" aria-label="Severity distribution chart"></div></section>
+<section class="panel"><h2>Mailbox monitoring</h2>
+<dl class="kv"><dt>Monitoring</dt><dd id="mb-enabled">{{ 'Enabled' if mb.enabled else 'Disabled' }}</dd>
+<dt>Configured</dt><dd>{{ 'Yes' if mb.configured else 'No' }}</dd>
+<dt>Password env var</dt><dd>{{ 'Set' if mb.password_set else 'Not set' }}</dd>
+<dt>Last successful sync</dt><dd id="mb-last">{{ mb.last_success|dt }}</dd>
+<dt>Last result</dt><dd id="mb-result">{% if mb.last_result %}{{ 'OK' if mb.last_result.ok else 'Error' }}: {{ mb.last_result.message }}{% else %}No sync yet{% endif %}</dd></dl>
+<a class="btn" href="{{ url_for('mailbox_config') }}">Configure mailbox</a></section></div>
+<section class="panel"><h2>Recent email activity</h2>{{ email_table(recent) }}</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% from "_macros.html" import sev, csrf with context %}{% block title %}Email #{{ e.id }}{% endblock %}
+{% block content %}
+<h1>{{ a.meta.subject or '(no subject)' }}</h1>
+<div class="toolbar">
+{% if e.case_id %}<a class="btn" href="{{ url_for('case_detail', case_id=e.case_id) }}">Open {{ case_label(e.case_id) }} ({{ e.case_status }})</a>
+{% else %}<form method="post" action="{{ url_for('email_case', email_id=e.id) }}">{{ csrf() }}<button class="btn primary">Create investigation case</button></form>{% endif %}
+<a class="btn" href="{{ url_for('report_download', email_id=e.id, fmt='html') }}">HTML report</a>
+<a class="btn" href="{{ url_for('report_download', email_id=e.id, fmt='json') }}">JSON report</a></div>
+<section class="panel risk sev-{{ a.risk.severity|lower }}"><div class="score">{{ a.risk.score }}<small>/100</small></div>
+<div><h2>{{ sev(a.risk.severity) }} <span class="muted">confidence: {{ a.risk.confidence }}</span></h2>
+<ul class="plain">{% for r in a.risk.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+<p class="small muted">{{ a.risk.notice }}</p></div></section>
+<section class="panel"><h2>Detections ({{ dets|length }})</h2>
+{% for d in dets %}<article class="det sev-{{ d.severity|lower }}"><h3>{{ d.name }} {{ sev(d.severity) }} <span class="muted">+{{ d.points }} pts</span></h3>
+<p>{{ d.explanation }}</p><p class="label">Evidence</p><ul>{% for ev in d.evidence %}<li class="mono">{{ ev|defang_text }}</li>{% endfor %}</ul>
+<p><b>Recommended analyst action:</b> {{ d.action }}</p></article>{% else %}<p class="empty">No detections triggered.</p>{% endfor %}</section>
+<div class="grid2"><section class="panel"><h2>Email metadata</h2><dl class="kv">
+<dt>From</dt><dd>{{ a.meta.from }}</dd><dt>To</dt><dd>{{ a.meta.to }}</dd><dt>Date</dt><dd>{{ a.meta.date }}</dd>
+<dt>Reply-To</dt><dd>{{ a.meta.reply_to or '-' }}</dd><dt>Return-Path</dt><dd>{{ a.meta.return_path or '-' }}</dd>
+<dt>Message-ID</dt><dd class="mono">{{ a.meta.message_id or '-' }}</dd><dt>SHA256</dt><dd class="mono">{{ a.sha256 }}</dd>
+<dt>Source</dt><dd>{{ e.source }} ({{ e.source_ref }})</dd><dt>Analysed</dt><dd>{{ e.analysed_at|dt }}</dd></dl></section>
+<section class="panel"><h2>Authentication headers</h2>
+<p class="small muted">Reported by headers only. MailSentry does not independently verify SPF, DKIM or DMARC.</p>
+{% for h in a.authentication.raw_headers %}<p class="mono small">{{ h|defang_text }}</p>{% else %}<p class="empty">No authentication headers present.</p>{% endfor %}
+<h3>Received headers</h3>{% for r in a.received %}<p class="mono small">{{ r|defang_text }}</p>{% else %}<p class="empty">None.</p>{% endfor %}</section></div>
+<section class="panel"><h2>Attachments ({{ a.attachments|length }})</h2><div class="table-wrap"><table><thead><tr><th>Filename</th><th>MIME type</th><th>Bytes</th><th>SHA256</th></tr></thead><tbody>
+{% for t in a.attachments %}<tr><td>{{ t.filename }}</td><td>{{ t.mime_type }}</td><td>{{ t.size }}</td><td class="mono">{{ t.sha256 }}</td></tr>{% else %}<tr><td colspan="4" class="empty">No attachments.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel"><h2>Extracted IOCs ({{ iocs|length }})</h2><p class="small muted">Shown defanged. Extraction does not mean an indicator is malicious. Nothing is visited or resolved.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Value</th><th>Context</th></tr></thead><tbody>
+{% for i in iocs %}<tr><td>{{ i.type }}</td><td class="mono">{{ i.value|defang(i.type) }}</td><td>{{ i.context }}</td></tr>{% else %}<tr><td colspan="3" class="empty">None.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel"><h2>Message text (escaped, never rendered)</h2><p class="small muted">URLs and IP addresses are defanged for display.</p><pre class="body">{{ (a.body_text or '(no text body)')|defang_text }}</pre></section>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "_macros.html" import email_table, sev_select with context %}{% block title %}Phishing Alerts{% endblock %}
+{% block content %}<h1>Phishing Alerts</h1><p class="muted">Emails scoring Medium or higher. An alert is a lead for investigation, not a confirmed phishing verdict.</p>
+<form class="filters" method="get">{{ sev_select('severity', sev) }}<button class="btn">Filter</button></form>
+<section class="panel">{{ email_table(emails) }}</section>{% endblock %}

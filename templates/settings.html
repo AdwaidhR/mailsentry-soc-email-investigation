@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, sev with context %}{% block title %}Settings{% endblock %}
+{% block content %}<h1>Settings</h1>
+<div class="grid2"><section class="panel"><h2>Automatic case creation</h2><form method="post">{{ csrf() }}<input type="hidden" name="action" value="save">
+<label>Open a case automatically when severity is at least<select name="auto_case_min_severity">{% for v in ['None','Low','Medium','High','Critical'] %}<option {{ 'selected' if v == s.auto_case_min_severity }}>{{ v }}</option>{% endfor %}</select></label>
+<p class="small muted">Applies to uploads and to mailbox monitoring. "None" means cases are created manually only.</p><button class="btn primary">Save settings</button></form></section>
+<section class="panel"><h2>Delete all data</h2><p class="small">Removes every email, case, IOC and sync record from this database. Mailbox settings are kept.</p>
+<form method="post" data-confirm="Delete ALL analysed data?">{{ csrf() }}<input type="hidden" name="action" value="reset"><label>Type DELETE to confirm<input name="confirm" autocomplete="off"></label><button class="btn danger">Delete all data</button></form></section></div>
+<section class="panel"><h2>Scoring rules (what the engine actually uses)</h2>
+<p class="small muted">Score = sum of triggered rule points, capped at 100. Bands: 0-9 Informational, 10-24 Low, 25-49 Medium, 50-74 High, 75-100 Critical. Some rules adjust points by evidence (for example a form with a password field). Heuristic, not a validated classifier.</p>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Default severity</th><th>Default points</th><th>Analyst action</th></tr></thead><tbody>
+{% for r in rules %}<tr><td>{{ r.name }}</td><td>{{ sev(r.severity) }}</td><td>{{ r.points }}</td><td class="small">{{ r.action }}</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}

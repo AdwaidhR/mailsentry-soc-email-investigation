@@ -1,0 +1,1 @@
+See the Mermaid diagram in the README. Data model: `emails` 1─* `detections`, `attachments`; `iocs` *─* `emails` via `ioc_sources(context)`; `emails` 1─0..1 `cases` 1─* `case_history`; `processed_ids` (IMAP dedup), `sync_log`, `settings`.

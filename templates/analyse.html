@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf with context %}{% block title %}Analyse Email{% endblock %}
+{% block content %}<h1>Analyse Email</h1>
+<p class="muted">Upload a .eml file or paste raw source. The email is parsed and scored locally. Links are never opened and attachments are never executed.</p>
+<div class="grid2">
+<section class="panel"><h2>Upload .eml</h2><form method="post" enctype="multipart/form-data">{{ csrf() }}
+<label>Email file (.eml, max 5 MB)<input type="file" name="eml_file" accept=".eml,.txt,message/rfc822"></label><button class="btn primary">Analyse file</button></form></section>
+<section class="panel"><h2>Paste raw source</h2><form method="post">{{ csrf() }}
+<label>Raw email source (headers + body)<textarea name="raw_email" rows="10" placeholder="From: ...&#10;To: ...&#10;Subject: ...&#10;&#10;Body"></textarea></label><button class="btn primary">Analyse pasted source</button></form></section></div>
+<p class="muted small">Sample emails are in the <code>samples/</code> folder of the repository (synthetic educational examples).</p>{% endblock %}

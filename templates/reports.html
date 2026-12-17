@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_macros.html" import sev with context %}{% block title %}Reports{% endblock %}
+{% block content %}<h1>Reports</h1><p class="muted">Download an HTML or JSON investigation report for any analysed email. Reports include the case ID and analyst notes when a case exists, and show IOCs defanged.</p>
+<form class="filters" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Search subject or sender" aria-label="Search"><button class="btn">Filter</button></form>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>#</th><th>Subject</th><th>Severity</th><th>Case</th><th>Download</th></tr></thead><tbody>
+{% for e in emails %}<tr><td>{{ e.id }}</td><td>{{ e.subject }}</td><td>{{ sev(e.severity) }}</td><td>{{ case_label(e.case_id) if e.case_id else '-' }}</td>
+<td><a href="{{ url_for('report_download', email_id=e.id, fmt='html') }}">HTML</a> &nbsp; <a href="{{ url_for('report_download', email_id=e.id, fmt='json') }}">JSON</a></td></tr>
+{% else %}<tr><td colspan="5" class="empty">Nothing to report on yet.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}

@@ -1,0 +1,19 @@
+From: "Dr. Elena Marsh (CEO)" <elena.marsh@acme-corp-mail.example>
+To: finance.assistant@acme-corp.example
+Subject: Quick favour - urgent
+Date: Mon, 02 Mar 2026 09:02:00 +0000
+Message-ID: <sample2.15838@mailsentry-lab.example>
+X-MailSentry-Sample: synthetic educational example
+Reply-To: elena.marsh.ceo@freemail-inbox.example
+Return-Path: <bounce@bulk-sender.example>
+Authentication-Results:
+ mx.acme-corp.example; spf=softfail; dkim=none; dmarc=none
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+[SYNTHETIC EDUCATIONAL SAMPLE - not a real message]
+Hi, I'm in a meeting and can't talk. I need you to purchase 5 gift cards for =
+a client today - this is urgent.
+Details and the amounts are here: https://bit.ly/synthetic-demo
+Reply to me only by email and keep this confidential.

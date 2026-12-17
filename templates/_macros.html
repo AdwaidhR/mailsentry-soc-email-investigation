@@ -1,0 +1,12 @@
+{% macro sev(s) %}<span class="badge sev-{{ s|lower }}">{{ s }}</span>{% endmacro %}
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro sev_select(name, current) %}<select name="{{ name }}"><option value="">All severities</option>{% for s in SEV_OPTIONS %}<option value="{{ s }}" {{ 'selected' if s == current }}>{{ s }}</option>{% endfor %}</select>{% endmacro %}
+{% macro email_table(emails) %}
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Subject</th><th>Sender</th><th>Severity</th><th>Score</th><th>Source</th><th>Analysed</th><th>Case</th></tr></thead>
+<tbody>{% for e in emails %}<tr>
+<td>{{ e.id }}</td><td><a href="{{ url_for('email_detail', email_id=e.id) }}">{{ e.subject or '(no subject)' }}</a></td><td class="trunc">{{ e.sender }}</td>
+<td>{{ sev(e.severity) }}</td><td>{{ e.risk_score }}</td><td>{{ e.source }}</td><td>{{ e.analysed_at|dt }}</td>
+<td>{% if e.case_id %}<a href="{{ url_for('case_detail', case_id=e.case_id) }}">{{ case_label(e.case_id) }}</a> <span class="muted">{{ e.case_status }}</span>{% else %}<span class="muted">none</span>{% endif %}</td>
+</tr>{% else %}<tr><td colspan="8" class="empty">No emails match. <a href="{{ url_for('analyse') }}">Analyse an email</a> or sync the mailbox.</td></tr>{% endfor %}</tbody></table></div>
+{% endmacro %}

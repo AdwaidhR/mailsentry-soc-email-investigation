@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf with context %}{% block title %}Mailbox Configuration{% endblock %}
+{% block content %}<h1>Mailbox Configuration</h1>
+<p class="muted">Use a <b>dedicated test mailbox</b>, never a personal one. Access is read-only: MailSentry never deletes, moves, flags or forwards mail. The password is read only from the <code>{{ env }}</code> environment variable and is never stored or shown.</p>
+<div class="grid2"><section class="panel"><h2>IMAP settings</h2><form method="post">{{ csrf() }}
+<label>IMAP host<input name="host" value="{{ cfg.host }}" placeholder="imap.gmail.com" maxlength="253"></label>
+<label>Port<input name="port" type="number" min="1" max="65535" value="{{ cfg.port }}"></label>
+<label>Username (test account)<input name="username" value="{{ cfg.username }}" maxlength="254" autocomplete="off"></label>
+<label>Folder<input name="folder" value="{{ cfg.folder }}" maxlength="100"></label>
+<label>Polling interval (seconds, 30 to 3600)<input name="interval" type="number" min="30" max="3600" value="{{ cfg.interval }}"></label>
+<label class="check"><input type="checkbox" name="ssl" {{ 'checked' if cfg.use_ssl }}> Use SSL/TLS</label>
+<label class="check"><input type="checkbox" name="enabled" {{ 'checked' if cfg.enabled }}> Enable automatic monitoring</label>
+<button class="btn primary">Save settings</button></form></section>
+<section class="panel"><h2>Status</h2><dl class="kv"><dt>Monitoring</dt><dd>{{ 'Enabled' if mb.enabled else 'Disabled' }}</dd><dt>Worker thread</dt><dd>{{ 'Running' if mb.running else 'Stopped' }}</dd>
+<dt>Password variable</dt><dd>{{ 'Set' if mb.password_set else 'Not set (export ' ~ env ~ ')' }}</dd><dt>Last successful sync</dt><dd>{{ mb.last_success|dt }}</dd></dl>
+<div class="toolbar"><form method="post" action="{{ url_for('mailbox_test') }}">{{ csrf() }}<button class="btn">Test connection</button></form>
+<form method="post" action="{{ url_for('mailbox_sync') }}">{{ csrf() }}<button class="btn primary">Sync now</button></form></div></section></div>
+<section class="panel"><h2>Synchronization log</h2><div class="table-wrap"><table><thead><tr><th>Time</th><th>Result</th><th>Fetched</th><th>New</th><th>Duplicates</th><th>Message</th></tr></thead><tbody>
+{% for s in syncs %}<tr><td>{{ s.ts|dt }}</td><td>{{ 'OK' if s.ok else 'Error' }}</td><td>{{ s.fetched }}</td><td>{{ s.new_count }}</td><td>{{ s.duplicates }}</td><td>{{ s.message }}</td></tr>{% else %}<tr><td colspan="6" class="empty">No sync has run yet.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}

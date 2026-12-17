@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}IOC Explorer{% endblock %}
+{% block content %}<h1>IOC Explorer</h1><p class="muted">Indicators extracted from analysed emails, de-duplicated and shown defanged. Being listed here does not mean an indicator is malicious. MailSentry has no threat-intelligence lookups.</p>
+<form class="filters" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Search indicator value" aria-label="Search IOCs">
+<select name="type" aria-label="Type"><option value="">All types</option>{% for t in ['ipv4','ipv6','domain','url','sha256'] %}<option {{ 'selected' if t == kind }}>{{ t }}</option>{% endfor %}</select><button class="btn">Filter</button></form>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Type</th><th>Indicator (defanged)</th><th>Emails</th><th>Cases</th><th>First seen</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.type }}</td><td class="mono">{{ r.value|defang(r.type) }}</td>
+<td>{% for i in r.email_ids %}<a href="{{ url_for('email_detail', email_id=i) }}">#{{ i }}</a> {% endfor %}</td>
+<td>{% for i in r.case_ids %}<a href="{{ url_for('case_detail', case_id=i) }}">{{ case_label(i) }}</a> {% else %}<span class="muted">none</span>{% endfor %}</td><td>{{ r.first_seen|dt }}</td></tr>
+{% else %}<tr><td colspan="5" class="empty">No indicators yet.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}

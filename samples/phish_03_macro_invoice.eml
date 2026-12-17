@@ -1,0 +1,27 @@
+From: "Accounts Receivable" <billing@northwind-invoices.example>
+To: ap@mailsentry-lab.example
+Subject: Invoice 88231 is overdue - payment required
+Date: Mon, 02 Mar 2026 09:03:00 +0000
+Message-ID: <sample3.23757@mailsentry-lab.example>
+X-MailSentry-Sample: synthetic educational example
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3769355710420358908=="
+
+--===============3769355710420358908==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+[SYNTHETIC EDUCATIONAL SAMPLE - not a real message]
+Your invoice is overdue. Please review the attached document and arrange paym=
+ent. Act now to avoid late fees.
+
+--===============3769355710420358908==
+Content-Type: application/vnd.ms-word.document.macroEnabled.12
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Invoice_88231.docm"
+MIME-Version: 1.0
+
+U1lOVEhFVElDIFNBTVBMRSAtIGhhcm1sZXNzIHBsYWNlaG9sZGVyIGJ5dGVzLCBub3QgYSByZWFs
+IE9mZmljZSBmaWxlLg==
+
+--===============3769355710420358908==--

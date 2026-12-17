@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "_macros.html" import email_table, sev_select with context %}{% block title %}Email Inbox{% endblock %}
+{% block content %}<h1>Email Inbox</h1><p class="muted">Every analysed email, from manual uploads and from mailbox monitoring.</p>
+<form class="filters" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Search subject, sender, Message-ID, SHA256" aria-label="Search">{{ sev_select('severity', sev) }}<button class="btn">Filter</button></form>
+<section class="panel">{{ email_table(emails) }}</section>{% endblock %}
